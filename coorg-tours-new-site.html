@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coorg Tours and Travels - reliable taxi service and local travel experiences in Madikeri, Coorg.">
+  <title>Coorg Tours & Travels | Taxi Service in Madikeri</title>
+
+  <style>
+    :root {
+      --forest: #12372b;
+      --forest-dark: #0a241c;
+      --gold: #f2b84b;
+      --cream: #fffaf0;
+      --ink: #1e2b25;
+      --muted: #64736b;
+      --white: #ffffff;
+      --shadow: 0 14px 40px rgba(10, 36, 28, .13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 36, 28, .96);
+      color: var(--white);
+      box-shadow: 0 3px 18px rgba(0,0,0,.12);
+    }
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #f5f5f5;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,.45);
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 610px;
+      display: grid;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(5, 28, 20, .88), rgba(5, 28, 20, .45)),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+    .hero-content { max-width: 700px; padding: 90px 0; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.08;
+    }
+    .hero p { max-width: 570px; color: #edf3ef; font-size: 18px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #18251e; }
+    .btn-outline { border: 1px solid white; color: white; }
+
+    /* General sections */
+    section { padding: 78px 0; }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .section-heading .eyebrow { color: #8b641d; }
+    h2 { color: var(--forest); font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 10px 0; }
+    .section-heading p { color: var(--muted); margin: 12px 0 0; }
+
+    /* Services */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid #edf0e9;
+    }
+    .service-icon { font-size: 34px; }
+    .service-card h3 { color: var(--forest); margin: 12px 0 7px; }
+    .service-card p { color: var(--muted); margin: 0; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-photo {
+      min-height: 390px;
+      border-radius: 20px;
+      background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85") center/cover;
+      box-shadow: var(--shadow);
+    }
+    .about-copy p { color: var(--muted); }
+    .checks { list-style: none; padding: 0; }
+    .checks li { margin: 12px 0; }
+    .checks li::before { content: "✓"; color: #16845c; font-weight: 900; margin-right: 10px; }
+
+    /* Destinations */
+    .destinations { background: #f1f5ed; }
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .destination {
+      min-height: 245px;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+    .destination::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+    }
+    .destination h3 { position: relative; margin: 0; font-size: 23px; }
+
+    /* Booking */
+    .booking {
+      background: var(--forest);
+      color: white;
+      text-align: center;
+    }
+    .booking h2 { color: white; }
+    .booking p { color: #dce8df; max-width: 650px; margin: 12px auto 25px; }
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .contact-strip a {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 8px;
+      padding: 10px 15px;
+    }
+
+    footer { background: var(--forest-dark); color: #dce8df; padding: 25px 0; text-align: center; }
+    footer p { margin: 5px 0; font-size: 14px; }
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      background: #20b968;
+      color: white;
+      text-decoration: none;
+      padding: 13px 17px;
+      border-radius: 50px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 18px 4%;
+        background: var(--forest-dark);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 560px; }
+      .service-grid, .destination-grid, .about-grid { grid-template-columns: 1fr; }
+      .about-photo { min-height: 280px; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Replace coorg-logo.jpg with your actual logo file name. -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <img src="coorg-logo.jpg" alt="Coorg Tours and Travels logo">
+        <span>COORG TOURS &amp; TRAVELS</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#destinations">Places</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Explore the beauty of Kodagu</div>
+          <h1>Your Journey Through Coorg Starts Here</h1>
+          <p>Comfortable taxi service, experienced drivers and friendly local travel support from Kolakeri, Madikeri, Coorg.</p>
+          <div class="button-row">
+            <a class="btn btn-gold" href="#contact">Book Your Ride</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What we offer</div>
+          <h2>Travel Made Comfortable</h2>
+          <p>Dependable taxi support for local travel and sightseeing around Coorg.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">🚕</div>
+            <h3>Local Taxi Service</h3>
+            <p>Convenient rides for local journeys and everyday travel around Madikeri and nearby areas.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🌿</div>
+            <h3>Coorg Sightseeing</h3>
+            <p>Explore the region's scenic landscapes and popular attractions with local travel support.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🛣️</div>
+            <h3>Outstation Trips</h3>
+            <p>Plan a comfortable trip beyond Coorg. Contact us to discuss your route and requirements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-photo" role="img" aria-label="Green forest landscape"></div>
+        <div class="about-copy">
+          <div class="eyebrow">About our service</div>
+          <h2>Discover Coorg With Confidence</h2>
+          <p>Coorg Tours and Travels is based in Kolakeri, Madikeri, Coorg. Our aim is to make your journey convenient, comfortable and memorable.</p>
+          <ul class="checks">
+            <li>Available 24 hours, subject to confirmation</li>
+            <li>Well-experienced driver</li>
+            <li>Neat and clean vehicle</li>
+            <li>Friendly local travel assistance</li>
+          </ul>
+          <a class="btn btn-gold" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="destinations" id="destinations">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Discover the region</div>
+          <h2>Explore Beautiful Coorg</h2>
+          <p>Ask us about planning a visit to places around Kodagu.</p>
+        </div>
+        <div class="destination-grid">
+          <article class="destination" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80')">
+            <h3>Scenic Landscapes</h3>
+          </article>
+          <article class="destination" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80')">
+            <h3>Nature Getaways</h3>
+          </article>
+          <article class="destination" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80')">
+            <h3>Green Forests</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="contact">
+      <div class="container">
+        <div class="eyebrow">Let's plan your trip</div>
+        <h2>Ready to Travel?</h2>
+        <p>Contact Coorg Tours and Travels to check availability, discuss your destination and confirm your booking.</p>
+        <a class="btn btn-gold" href="https://maps.app.goo.gl/34u94fudwZaxP7Zh6" target="_blank" rel="noopener">View Our Location</a>
+        <div class="contact-strip">
+          <!-- Replace the WhatsApp number below with your country code + mobile number.
+               Example format for India: 919876543210 (no +, spaces or hyphens). -->
+          <a id="whatsappLink" href="https://wa.me/91XXXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener">WhatsApp Booking</a>
+          <a href="https://maps.app.goo.gl/34u94fudwZaxP7Zh6" target="_blank" rel="noopener">Kolakeri, Madikeri, Coorg</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Coorg Tours &amp; Travels</strong></p>
+      <p>Kolakeri, Madikeri, Coorg</p>
+      <p>&copy; <span id="year"></span> Coorg Tours and Travels. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/91XXXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20book%20a%20taxi." target="_blank" rel="noopener" aria-label="Book on WhatsApp">WhatsApp</a>
+
+  <script>
+    // Mobile navigation menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close the mobile menu after selecting a section
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Automatically display the current year in the footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
