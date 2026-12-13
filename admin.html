@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Coorg Trails</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>COORG <small>TRAILS ADMIN</small></span></a><a href="/">← View website</a></header>
+  <main class="admin-main">
+    <section class="login-panel" id="loginPanel">
+      <p class="eyebrow dark-eyebrow">PRIVATE ADMIN AREA</p><h1>Welcome <em>back.</em></h1><p>Sign in to manage tour enquiries and experiences.</p>
+      <form id="loginForm" class="admin-form"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-dark" type="submit">Sign in <span>↗</span></button><p class="admin-message" id="loginMessage"></p></form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow dark-eyebrow">OVERVIEW</p><h1>Trip <em>desk.</em></h1></div><button class="button button-dark" id="logoutButton">Log out</button></div>
+      <div class="stats" id="stats"></div>
+      <section class="admin-section"><div class="admin-section-heading"><h2>Booking enquiries</h2><button class="small-button" id="refreshButton">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Tour</th><th>Date</th><th>Guests</th><th>Contact</th><th>Status</th></tr></thead><tbody id="bookingRows"></tbody></table></div></section>
+      <section class="admin-section"><h2>Add a tour experience</h2><form id="tourForm" class="admin-form tour-admin-form"><label>Tour name<input name="name" required maxlength="100"></label><label>Category<input name="category" required maxlength="40" placeholder="Nature, Adventure…"></label><label>Price per person (₹)<input name="price" type="number" min="0" required></label><label>Duration<input name="duration" required placeholder="Half day"></label><label class="wide">Image URL<input name="image" type="url" placeholder="https://…"></label><label class="wide">Description<textarea name="description" required maxlength="500" rows="2"></textarea></label><button class="button button-dark" type="submit">Add experience <span>＋</span></button><p class="admin-message wide" id="tourMessage"></p></form><div class="tour-admin-list" id="tourAdminList"></div></section>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover Coorg with memorable tours, local experiences and reliable travel planning.">
+  <title>Coorg Trails | Tours & Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>COORG <small>TRAILS & TRAVELS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav"><a href="#experiences">Experiences</a><a href="#about">About Coorg</a><a href="#contact">Contact</a><a class="nav-cta" href="#booking">Plan your trip</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE SCOTLAND OF INDIA</p>
+        <h1>Find your way<br>to <em>Coorg.</em></h1>
+        <p class="hero-copy">Misty mountains, endless coffee estates and experiences worth remembering. Let the journey begin.</p>
+        <a class="button button-light" href="#experiences">Explore experiences <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span>12°25′ N · 75°44′ E</span><span>KODAGU, KARNATAKA</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div><p class="eyebrow dark-eyebrow">A LITTLE CLOSER TO NATURE</p><h2>Some places stay<br>with you <em>forever.</em></h2></div>
+      <div class="intro-copy"><p>Welcome to Coorg, a land of green valleys, winding roads and warm Kodava hospitality. We help you experience its best—from scenic adventures to slow moments in a coffee plantation.</p><p>Travel comfortably, discover locally and make every day count.</p></div>
+    </section>
+
+    <section class="experiences section-wrap" id="experiences">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">CURATED FOR YOU</p><h2>Choose your <em>escape.</em></h2></div><p>Thoughtful trips for curious travellers.<br>Pick an experience and let us handle the rest.</p></div>
+      <div class="tour-grid" id="tourGrid"><p class="loading">Loading experiences…</p></div>
+    </section>
+
+    <section class="quote-band"><p>“The best journeys take you<br><em>back to yourself.</em>”</p><span>TAKE THE SCENIC ROUTE</span></section>
+
+    <section class="booking-section section-wrap" id="booking">
+      <div class="booking-copy"><p class="eyebrow dark-eyebrow">YOUR COORG STORY STARTS HERE</p><h2>Let's plan something <em>beautiful.</em></h2><p>Tell us a little about your trip. Our team will get in touch to help you plan the details.</p><div class="contact-detail"><span>✉</span><div><small>EMAIL</small><a href="mailto:hello@coorgtrails.example">hello@coorgtrails.example</a></div></div><div class="contact-detail"><span>☎</span><div><small>PHONE / WHATSAPP</small><a href="tel:+919876543210">+91 98765 43210</a></div></div></div>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row"><label>Your name<input name="name" required maxlength="80" placeholder="Full name"></label><label>Phone number<input name="phone" required maxlength="25" type="tel" placeholder="+91"></label></div>
+        <label>Email address <span class="optional">(optional)</span><input name="email" type="email" maxlength="120" placeholder="you@example.com"></label>
+        <div class="form-row"><label>Choose an experience<select name="tourId" id="tourSelect" required><option value="">Select a tour</option></select></label><label>Travel date<input name="date" type="date" required id="travelDate"></label></div>
+        <label>Number of guests<input name="guests" type="number" min="1" max="30" value="2" required></label>
+        <label>Anything else we should know? <span class="optional">(optional)</span><textarea name="message" rows="3" maxlength="1000" placeholder="Share your plans or questions…"></textarea></label>
+        <button class="button button-dark" type="submit">Send enquiry <span>↗</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contact"><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>COORG <small>TRAILS & TRAVELS</small></span></a><p>Made for the love of the journey.</p><div><a href="#experiences">Experiences</a><a href="#booking">Bookings</a><a href="/admin">Admin</a></div><small>© <span id="year"></span> Coorg Trails & Travels. All rights reserved.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
